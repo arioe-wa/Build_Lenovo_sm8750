@@ -649,6 +649,9 @@ jobs:
           echo "sloppiness = file_stat_matches,include_file_ctime,include_file_mtime,pch_defines,file_macro,time_macros" >> "$CCACHE_DIR/ccache.conf"
           
           cd kernel_workspace/common
+          # 兼容新版 clang: libbpf 强制 -Werror 会让 resolve_btfids 编译失败
+          sed -i 's/^override CFLAGS += -Werror -Wall/override CFLAGS += -Wall/' tools/lib/bpf/Makefile || true
+          grep -n "override CFLAGS" tools/lib/bpf/Makefile || true
           wget https://github.com/cctv18/oppo_oplus_realme_sm8750/raw/refs/heads/main/lib/libfakestat.so
           wget https://github.com/cctv18/oppo_oplus_realme_sm8750/raw/refs/heads/main/lib/libfaketimeMT.so
           chmod 777 ./*.so
